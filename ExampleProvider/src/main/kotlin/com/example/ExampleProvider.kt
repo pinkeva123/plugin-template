@@ -1,21 +1,44 @@
 package com.example
 
-import com.lagradost.cloudstream3.TvType
-import com.lagradost.cloudstream3.MainAPI
-import com.lagradost.cloudstream3.SearchResponse
+import com.lagradost.cloudstream3.*
+import com.lagradost.cloudstream3.utils.*
 
-class ExampleProvider : MainAPI() { // all providers must be an instance of MainAPI
-    override var mainUrl = "https://example.com/" 
-    override var name = "Example provider"
+class ExampleProvider : MainAPI() {
+    override var mainUrl = "https://example.com"
+    override var name = "Example Provider"
+    override val hasMainPage = true
+    override var lang = "id"
     override val supportedTypes = setOf(TvType.Movie)
 
-    override var lang = "en"
+    // 1. DATA FILM (Pengganti daftarFilm versi Kotlin)
+    data class FilmItem(
+        val id: String,
+        val judul: String,
+        val tahun: Int,
+        val poster: String,
+        val videoUrl: String
+    )
 
-    // enable this when your provider has a main page
-    override val hasMainPage = true
-
-    // this function gets called when you search for something
-    override suspend fun search(query: String): List<SearchResponse> {
-        return listOf<SearchResponse>()
-    }
-}
+    private val daftarFilm = listOf(
+        FilmItem(
+            id = "1",
+            judul = "Big Buck Bunny",
+            tahun = 2008,
+            poster = "https://wikimedia.org",
+            videoUrl = "https://googleapis.com"
+        ),
+        FilmItem(
+            id = "2",
+            judul = "Sintel",
+            tahun = 2010,
+            poster = "https://wikimedia.org",
+            videoUrl = "https://googleapis.com"
+        ),
+        FilmItem(
+            id = "3",
+            judul = "Tears of Steel",
+            tahun = 2012,
+            poster = "https://wikimedia.org",
+            videoUrl = "https://googleapis.com"
+        )
+    )
